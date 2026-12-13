@@ -9,6 +9,7 @@
     "dev": "ts-node src/app.ts",
     "dev:watch": "nodemon --exec ts-node src/app.ts",
     "test": "node dist/encryption/encryption.test.js",
+    "test:storage": "npm run build && node --test tests/payment-storage.integration.mjs",
     "test:encryption": "node dist/encryption/encryption.test.js",
     "lint": "eslint src/**/*.ts",
     "clean": "rimraf dist"

@@ -1,6 +1,21 @@
 # 收费中转平台 (Payment Relay Platform)
 
-一个安全级别极高的收费中转平台，支持支付处理和安全反馈URL机制。
+支付中转 API 原型。当前付款链接是占位地址，没有接入真实支付网关；不要输入真实卡号、密钥或用户资料。
+
+## 本地核对支付记录
+
+```bash
+npm ci
+npm run test:storage
+```
+
+测试会启动临时回环服务，只用伪造商户、测试密钥和合成金额；不会访问示例支付网址。
+服务默认只监听 `127.0.0.1`。可用 `PAYMENT_STORE_DIR` 指定 JSON 存放目录；
+相对路径以启动目录为准，未配置仍使用项目下的 `data/`。
+
+存储只支持单 Node 进程。写入使用同目录临时文件和原子替换；不是多进程数据库，
+也不承诺断电后的持久性。当文件无法读取或内容不合法时，支付相关接口返回 HTTP 503，
+不会把原记录当空库重写。遇到这类错误，应先保留原文件，确认原因后再恢复经核对的备份。
 
 > 📖 **快速参考**: [文档索引](DOCUMENTATION_INDEX.md) | [快速入门指南](QUICKSTART.md) | [加密功能快速参考卡](ENCRYPTION_CHEATSHEET.md) | [加密API文档](API_ENCRYPTION.md) | [加密使用指南](ENCRYPTION_GUIDE.md) | [加密测试报告](ENCRYPTION_TEST_REPORT.md) | [部署指南](DEPLOYMENT_GUIDE.md)
 

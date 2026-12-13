@@ -78,7 +78,7 @@ app.use((err: Error, req: express.Request, res: express.Response, next: express.
 // Start server
 const startServer = () => {
   try {
-    const server = app.listen(env.port, () => {
+    const server = app.listen(env.port, env.host, () => {
       Logger.info(`Payment Relay Platform started`, {
         port: env.port,
         environment: env.nodeEnv,
@@ -87,7 +87,7 @@ const startServer = () => {
 
       console.log(`
 🚀 Payment Relay Platform is running!
-📍 Server: http://localhost:${env.port}
+📍 Server: http://${env.host}:${env.port}
 🔒 Environment: ${env.nodeEnv}
 📋 API Documentation: http://localhost:${env.port}/api/docs
 💊 Health Check: http://localhost:${env.port}/api/health

@@ -1,8 +1,20 @@
 import { Request, Response } from 'express';
 import { PaymentService } from '../services/payment.service';
+import { PaymentStorageError } from '../services/payment.storage';
 import { PaymentValidation } from '../validation/payment.validation';
 import { Logger } from '../logging/logger';
 import { ApiResponse, PaymentRequest, FeedbackRequest } from '../types';
+
+function handleStorageUnavailable(error: unknown, res: Response, requestId: string): boolean {
+  if (!(error instanceof PaymentStorageError)) return false;
+  res.status(503).json({
+    success: false,
+    error: 'Payment storage is temporarily unavailable',
+    timestamp: Date.now(),
+    requestId
+  });
+  return true;
+}
 
 export class PaymentController {
   /**
@@ -53,6 +65,7 @@ export class PaymentController {
       res.status(200).json(response);
 
     } catch (error) {
+      if (handleStorageUnavailable(error, res, requestId)) return;
       Logger.error('Payment controller error', error as Error, {
         requestId,
         ip: req.ip
@@ -106,6 +119,7 @@ export class PaymentController {
       res.status(200).json(response);
 
     } catch (error) {
+      if (handleStorageUnavailable(error, res, requestId)) return;
       Logger.error('Get payment status error', error as Error, {
         requestId,
         transactionId,
@@ -162,6 +176,7 @@ export class PaymentController {
       res.status(200).json(response);
 
     } catch (error) {
+      if (handleStorageUnavailable(error, res, requestId)) return;
       Logger.error('Feedback processing error', error as Error, {
         requestId,
         transactionId,
@@ -216,6 +231,7 @@ export class PaymentController {
       res.status(200).json(response);
 
     } catch (error) {
+      if (handleStorageUnavailable(error, res, requestId)) return;
       Logger.error('Get merchant payments error', error as Error, {
         requestId,
         merchantId: req.query.merchantId,
@@ -266,6 +282,7 @@ export class PaymentController {
       res.status(200).json(response);
 
     } catch (error) {
+      if (handleStorageUnavailable(error, res, requestId)) return;
       Logger.error('Update payment status error', error as Error, {
         requestId,
         transactionId,
